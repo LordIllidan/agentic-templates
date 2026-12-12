@@ -1,0 +1,12 @@
+[submodule "templates/angular-mf"]
+	path = templates/angular-mf
+	url = https://github.com/LordIllidan/template-angular-mf.git
+[submodule "templates/dotnet-api"]
+	path = templates/dotnet-api
+	url = https://github.com/LordIllidan/template-dotnet-api.git
+[submodule "templates/java-api"]
+	path = templates/java-api
+	url = https://github.com/LordIllidan/template-java-api.git
+[submodule "templates/rust-api"]
+	path = templates/rust-api
+	url = https://github.com/LordIllidan/template-rust-api.git
