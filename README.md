@@ -28,10 +28,11 @@ are local wrappers). No cross-repo token is needed.
 
 ### Verification status (2026-12-13)
 
-All templates passed their full gates in Docker during development. Re-runs interrupted by low memory and
-still to confirm: final `scripts/test-rust-template.sh --docker` (second variant), `scripts/test-dotnet-template.sh
---docker` after the route fix found by `TelemetryTests`, the java-api image build + smoke test and OTLP export
-to a real collector. CodeQL for Rust and the mutation jobs have not run yet.
+All four templates pass their self-test in GitHub Actions (`template.yml`): every variant rendered, `just check`
+(incl. architecture tests of the code and of the tests), angular-mf also e2e with visual QA and the real
+shell + remote composition, rust-api also the image smoke test and workflow lint. Not run yet: the generated
+repos' own workflows (`ci.yml`, `change-policy.yml`, `change-review.yml`, `security.yml`, `mutation.yml`) in
+a real generated repository, CodeQL for Rust, mutation testing, OTLP export to a real collector.
 
 ## Using a template
 
