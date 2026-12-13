@@ -22,9 +22,9 @@ as a git submodule under `templates/`:
 | `system-wrapper`, `int-adapter`, `bff`, `agent-langgraph`, ... | planned | see research/04 and research/05 §8 |
 
 Clone with `git clone --recurse-submodules`. Change a template in its submodule, commit and push there,
-then commit the new submodule pointer here. CI (`.github/workflows/templates.yml`) renders every template
-and runs the generated repos' gates; it needs the secret `TEMPLATES_READ_TOKEN` (fine-grained PAT,
-read-only `contents` on the template-* repositories) to fetch the private submodules.
+then commit the new submodule pointer here. Each template repo tests itself: `.github/workflows/template.yml`
+renders its variants and runs the generated repos' gates (`ci/test-template.sh`; the hub's `scripts/test-*.sh`
+are local wrappers). No cross-repo token is needed.
 
 ### Verification status (2026-12-13)
 

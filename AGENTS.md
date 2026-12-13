@@ -14,6 +14,9 @@ Generated repos are the product; the template is only correct if the rendered ou
 - `scripts/test-java-template.sh [out] [--docker]` — render `java-api` (default + `com.contoso.orders`) and run
   `just check` (needs Docker); `--docker` runs the gates in an `eclipse-temurin:25-jdk` container.
 
+- The hub scripts wrap `templates/<name>/ci/test-template.sh`; each template repo runs it in its own CI
+  (`.github/workflows/template.yml`).
+
 ## Rules
 
 - `templates/*` are git submodules (one repo per template). Commit and push template changes inside the
