@@ -4,7 +4,8 @@ Copier templates for the repositories of a multi-repo system (shell + micro-fron
 adapters, ...) designed so coding agents get a clear map and deterministic pass/fail signals.
 
 Research and decisions behind them: [`research/`](research/) (01 principles, 02 quality gates,
-03 system level, 04 system wrapper repo, 05 legacy/external integration and events).
+03 system level, 04 system wrapper repo, 05 legacy/external integration and events, 06 agent harness:
+deterministic gates against fake-green results).
 
 ## Templates
 
