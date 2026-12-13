@@ -5,7 +5,8 @@ adapters, ...) designed so coding agents get a clear map and deterministic pass/
 
 Research and decisions behind them: [`research/`](research/) (01 principles, 02 quality gates,
 03 system level, 04 system wrapper repo, 05 legacy/external integration and events, 06 agent harness:
-deterministic gates against fake-green results).
+deterministic gates against fake-green results, 07 change review: helping a human verify AI-written
+changes).
 
 ## Templates
 
