@@ -21,6 +21,9 @@ Generated repos are the product; the template is only correct if the rendered ou
 
 - `templates/*` are git submodules (one repo per template). Commit and push template changes inside the
   submodule first, then commit the updated submodule pointer in this repo.
+- Never commit or push to `main` (hub or template repos). Work on a branch, open a pull request, wait for its
+  checks (template repos: the `template.yml` self-test) to pass; a human merges. Bump the submodule pointer only
+  to a merged, green commit. `scripts/protect-repos.sh` makes GitHub enforce this (needs public repos or Pro).
 
 - Jinja delimiters are `[[ ]]`, `[% %]`, `[# #]` (see `templates/angular-mf/copier.yml`). `{{ }}` is literal
   (Angular templates, GitHub Actions, just). Literal `[[` (e.g. JS nested arrays) needs `[% raw %]`.
