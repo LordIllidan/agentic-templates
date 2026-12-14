@@ -10,3 +10,6 @@
 [submodule "templates/rust-api"]
 	path = templates/rust-api
 	url = https://github.com/LordIllidan/template-rust-api.git
+[submodule "templates/knowledge-base"]
+	path = templates/knowledge-base
+	url = https://github.com/LordIllidan/template-knowledge-base.git

@@ -6,7 +6,7 @@ adapters, ...) designed so coding agents get a clear map and deterministic pass/
 Research and decisions behind them: [`research/`](research/) (01 principles, 02 quality gates,
 03 system level, 04 system wrapper repo, 05 legacy/external integration and events, 06 agent harness:
 deterministic gates against fake-green results, 07 change review: helping a human verify AI-written
-changes).
+changes, 08 knowledge base: RAG + knowledge graph on PostgreSQL with an ontology).
 
 ## Templates
 
@@ -19,6 +19,7 @@ as a git submodule under `templates/`:
 | `templates/dotnet-api` | [template-dotnet-api](https://github.com/LordIllidan/template-dotnet-api) | ASP.NET Core 10 service API (layered, PostgreSQL, outbox, OpenAPI standards) |
 | `templates/java-api` | [template-java-api](https://github.com/LordIllidan/template-java-api) | Spring Boot 4.2 / Java 25 service API (same architecture and gates) |
 | `templates/rust-api` | [template-rust-api](https://github.com/LordIllidan/template-rust-api) | Rust axum + sqlx service API (same architecture and gates) |
+| `templates/knowledge-base` | [template-knowledge-base](https://github.com/LordIllidan/template-knowledge-base) | Knowledge base for RAG + knowledge graphs: Python 3.13, PostgreSQL 18 (pgvector, full-text, Apache AGE), ontology-driven (OWL + SKOS + SHACL), incremental ingestion, search/graph/answer API, MCP server, eval gates (research/08) |
 | `system-wrapper`, `int-adapter`, `bff`, `agent-langgraph`, ... | planned | see research/04 and research/05 §8 |
 
 Clone with `git clone --recurse-submodules`. Change a template in its submodule, commit and push there,

@@ -14,6 +14,9 @@ Generated repos are the product; the template is only correct if the rendered ou
 - `scripts/test-java-template.sh [out] [--docker]` — render `java-api` (default + `com.contoso.orders`) and run
   `just check` (needs Docker); `--docker` runs the gates in an `eclipse-temurin:25-jdk` container.
 
+- `scripts/test-knowledge-base-template.sh [out]` — render `knowledge-base` (default + `kb-legal`) and run
+  `just check` (needs Docker, uv, just, copier): integration tests on PostgreSQL 18 + pgvector + Apache AGE
+  include the retrieval/extraction eval thresholds.
 - The hub scripts wrap `templates/<name>/ci/test-template.sh`; each template repo runs it in its own CI
   (`.github/workflows/template.yml`).
 
