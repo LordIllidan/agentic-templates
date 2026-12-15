@@ -34,6 +34,13 @@ shell + remote composition, rust-api also the image smoke test and workflow lint
 repos' own workflows (`ci.yml`, `change-policy.yml`, `change-review.yml`, `security.yml`, `mutation.yml`) in
 a real generated repository, CodeQL for Rust, mutation testing, OTLP export to a real collector.
 
+### Change review with a visual change map
+
+Every generated repo posts a **review pack** on each pull request. It contains the files to review first,
+a Mermaid map of the change by architecture layer, a file table and test coverage, built deterministically
+from git. CI also checks that the PR description explains every changed file. Documentation and a real
+example: [`docs/change-review/`](docs/change-review/README.md).
+
 ## Using a template
 
 Requirements: [Copier](https://copier.readthedocs.io) (`uv tool install copier`), Node 22.12+, pnpm,
