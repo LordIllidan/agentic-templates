@@ -127,6 +127,43 @@ flowchart LR
 - Modele (aktualne SDK): `messages.create` z `output_config.format` (JSON schema z enumami z ontologii),
   odpowiedzi przez `beta.messages.create` z `fallbacks="default"`; MCP SDK 2.x: `MCPServer` (dawny FastMCP).
 
+## Rozbudowa po v1 (2026-12-15, `templates/knowledge-base/ROADMAP.md`)
+
+Cztery etapy, każdy jako stackowany PR w repo szablonu (#2 konektory/formaty, #3 jakość, #4 graf, #5 produkcja,
+#6 rozszerzenia). Najważniejsze decyzje i to, co wyszło przy budowie:
+
+- **Jakość mierzona na prawdziwych modelach**: `eval-live.yml` (co tydzień, środowisko `eval`) ocenia odpowiedzi
+  sędzią (poprawność, ugruntowanie) i liczy tokeny. CI dalej działa offline. Reranker (Claude albo API typu
+  Cohere/Voyage/TEI) jest opcjonalny, a eval pokazuje wyniki z nim i bez niego. Kontekstowe chunki (contextual
+  retrieval) mają prompt caching dokumentu, a wersja kontekstualizatora jest częścią skrótu dokumentu.
+- **Graf pod kontrolą człowieka**:
+  - rozwiązywanie encji (kandydaci z trigramów i embeddingów, aliasy, scalanie z logiem);
+  - kurator (scope `kb.curate`), który nie może obejść ontologii: odrzucony fakt da się przyjąć dopiero wtedy,
+    gdy ontologia na niego pozwala;
+  - wersjonowanie ontologii (odcisk niezależny od namespace, `CHANGELOG.md` jako bramka, `kb ontology migrate`);
+  - fakty w czasie (`kbs:temporal`, `as_of`);
+  - pytania globalne ze streszczeń społeczności (Louvain). Streszczenie widzi tylko ten, kto może przeczytać
+    dowód każdego faktu, który się w nim znajduje.
+- **Produkcja**:
+  - OpenTelemetry: spany wywołań LLM z tokenami, metryki kolejki, logi JSON z `trace_id`;
+  - limity zapytań per wywołujący w Postgresie i audyt (zapytanie zapisywane jako hash);
+  - kustomize z kubeconform;
+  - ADR o hostingu AGE (Azure tak; RDS, Cloud SQL i AlloyDB nie);
+  - test backup/restore. Wykrył błąd: po `pg_restore` katalog AGE wskazuje stary OID schematu grafu,
+    a `kb graph-rebuild` teraz go naprawia.
+- **Rozszerzenia**:
+  - konektory Confluence, S3 i SharePoint;
+  - webhooki z HMAC;
+  - OCR skanów przez docling-serve po HTTP (bez torcha w obrazie);
+  - multi-tenancy przez RLS. Test izolacji wykrył, że RLS nie działa dla superusera, nawet z `FORCE`.
+    Dlatego aplikacja pracuje jako rola `kb_app` (`NOBYPASSRLS`), a przy `MULTI_TENANT` odmawia startu,
+    gdy rola omija RLS.
+- **Workflowy wygenerowanego repo w prawdziwym repo**: piaskownica `template-knowledge-base-sandbox` z gałęzią
+  domyślną `candidate`. Render ląduje na `candidate`, PR do `main` uruchamia workflowy PR-owe, a `mutation`
+  startuje przez `workflow_dispatch`. Automat `sandbox.yml` w repo szablonu (cotygodniowy) potrzebuje sekretu
+  `SANDBOX_TOKEN`.
+- **UI**: osobny wariant remote w `angular-mf` (decyzja właściciela), nie katalog `ui/` w szablonie bazy wiedzy.
+
 ## Źródła
 
 - Apache AGE release notes: <https://age.apache.org/release-notes/>; EDB AGE 1.8.0:
